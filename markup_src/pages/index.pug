@@ -1,0 +1,17 @@
+extends ../layout/layout
+
+include ../mixins/_select-box
+include ../mixins/_main-section
+include ../mixins/_map-section
+
+block variables
+  -promoList = [1, 1]
+
+block layout
+  include ../blocks/index/_index-promo
+  +mainSection('Магазины', true)
+  +mainSection('Услуги', false)
+  +mainSection('Кафе', true)
+  +mainSection('Детям', false)
+  include ../blocks/news-section
+  +mapSection('main')

@@ -1,0 +1,29 @@
+@use 'assets/scss/core/config' as config;
+
+.main-footer-social {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+
+    &__link {
+        border-radius: 50%;
+        height: 28px;
+        width: 28px;
+        background: {
+            color: var(--colorRed);
+            position: 50%;
+            repeat: no-repeat;
+        };
+
+        @each $item in ['instagram', 'tik-tok'] {
+            &_type_#{$item} {
+                background-image: url("#{config.$icons}/footer-#{$item}-icon.svg");
+            }
+        }
+
+        &:hover {
+            background-color: var(--colorBrown);
+        }
+    }
+}

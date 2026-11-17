@@ -1,0 +1,10 @@
+mixin selectBox(placeholder, list, isLink)
+  .select-box.js-select-box
+    span.select-box__button.js-select-box-button=placeholder
+    input(type='hidden')
+    .select-box__holder.js-select-box-holder
+      div.select-box__list.js-select-box-list
+        each item in list
+          if isLink
+            a.select-box__link(href='#')=item
+

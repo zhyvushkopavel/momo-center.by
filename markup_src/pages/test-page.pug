@@ -1,0 +1,15 @@
+extends ../layout/layout
+
+block layout
+  .contacts-map
+    .wrapper
+      #howto.contacts-info
+        .contacts-info__header
+          span.contacts-info__heading Как добраться?
+          p.contacts-info__description Могилевская г. Минск, Партизанский пр-т, 150А
+        .contacts-info__map
+          picture.contacts-info__picture
+            source(srcset=`${imagePath}/map-picture-tablet.webp` media="(max-width: 800px)")
+            img(src=`${imagePath}/map-picture-desktop.webp` alt="Описание")
+          a.outline-button.outline-button_size_large.outline-button_type_map.contacts-info__button(href="https://yandex.by/maps/org/momo/1391084353/?indoorLevel=1&amp;ll=27.673833%2C53.859807&amp;z=17.09" target="_blank") Посмотреть на карте
+        <div style="height: 500px"></div>

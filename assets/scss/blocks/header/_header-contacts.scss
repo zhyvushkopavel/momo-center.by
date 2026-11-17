@@ -1,0 +1,82 @@
+@use 'assets/scss/core/config' as config;
+@use 'assets/scss/core/utils/media' as media;
+
+.header-contacts {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 33%;
+
+    @include media.viewport($device: 'tablet') {
+        width: auto;
+        gap: 40px;
+    }
+
+    @include media.viewport($device: 'tablet-portrait') {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    @include media.viewport($device: 'mobile') {
+        align-items: flex-start;
+        padding: 32px 0;
+    }
+
+    &__holder {
+
+    }
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #222;
+        font: {
+            size: 13px;
+            weight: 400;
+        }
+        line-height: 18px;
+
+        &:before {
+            flex-shrink: 0;
+            height: 20px;
+            width: 20px;
+            background: {
+                position: 50%;
+                repeat: no-repeat;
+            };
+            content: '';
+        }
+
+        $list: ['clock', 'phone', 'info', 'location'];
+
+        @each $item, $value in $list {
+            &_type_#{$item}:before {
+                background-image: url("#{config.$icons}/header-#{$item}-icon.svg");
+            }
+        }
+
+        & a {
+            color: #222;
+        }
+
+        &_viewport_mobile {
+            display: none;
+        }
+
+        @include media.viewport($device: 'mobile') {
+            gap: 15px;
+            margin-top: 10px;
+            max-width: 180px;
+            font-size: 11px;
+
+            &_viewport_mobile {
+                display: flex;
+            }
+
+            &:first-of-type {
+                margin-top: 0;
+            }
+        }
+    }
+}

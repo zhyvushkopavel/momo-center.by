@@ -1,0 +1,9 @@
+section.index-entry-points
+  .index-entry-points__holder
+    - links = ['магазины и кафе', 'услуги', 'новости и акции', 'мероприятия', 'арендаторам']
+
+    each link, index in links
+      a.index-entry-points__link(href='#')
+        .index-entry-points__picture
+          img(src=`${imagePath}/index/entry-points-picture-${index + 1}.png` )
+        p.index-entry-points__info=link

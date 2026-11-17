@@ -1,0 +1,19 @@
+section.index-promo
+  .index-promo__holder
+    .index-promo__list
+      each link, index in promoList
+        a.index-promo__link(href='#')
+          img.index-promo__picture(src=`${imagePath}/index/promo/picture-0${index}.png` alt='')
+
+    .index-promo-carousel
+      #indexPromoMobileCarousel
+        each link, index in promoList
+          a.index-promo__link
+            img.index-promo__picture(src=`${imagePath}/index/promo/picture-0${index}.png` alt='')
+
+      .index-promo-carousel__footer
+        #indexPromoCarouselPrevButton.index-promo-carousel__link.index-promo-carousel__link_type_prev
+        .index-promo-carousel__counter
+          span#indexPromoCarouselCurrentSlide.index-promo-carousel__slide
+          span#indexPromoCarouselTotalSlides.index-promo-carousel__total
+        #indexPromoCarouselNextButton.index-promo-carousel__link.index-promo-carousel__link_type_next

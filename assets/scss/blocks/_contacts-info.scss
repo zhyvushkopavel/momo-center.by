@@ -1,0 +1,68 @@
+@use 'assets/scss/core/utils/media' as media;
+@use 'assets/scss/core/config' as config;
+
+.contacts-info {
+    @include media.viewport($device: 'tablet-portrait') {
+        padding: 0 18px;
+    }
+
+    &__header {
+        flex-shrink: 0;
+        padding: 20px 0 40px;
+
+        @include media.viewport($device: 'tablet-portrait') {
+            padding-top: 0;
+        }
+
+        @include media.viewport($device: 'mobile') {
+            padding-bottom: 20px;
+        }
+    }
+
+    &__heading {
+        display: block;
+        margin-bottom: 20px;
+        font-family: 'Days One', sans-serif;
+        font-size: 25px;
+        line-height: 32px;
+        color: #222;
+    }
+
+    &__description {
+        display: flex;
+        gap: 16px;
+        font-size: 16px;
+        color: #222;
+        line-height: 22px;
+
+        &:before {
+            flex-shrink: 0;
+            height: 24px;
+            width: 24px;
+            background: url("#{config.$icons}/underground-icon.svg") no-repeat;
+            content: '';
+        }
+    }
+
+    &__map {
+        position: relative;
+        height: 364px;
+        overflow: hidden;
+
+        @include media.viewport($device: 'tablet-portrait') {
+            height: 320px;
+        }
+    }
+
+    &__picture,
+    &__button {
+        transform: translate(-50%, -50%);
+        position: absolute;
+        top: 50%;
+        left: 50%;
+    }
+
+    &__button {
+        z-index: 10;
+    }
+}

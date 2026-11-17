@@ -1,0 +1,44 @@
+footer.main-footer
+  .main-footer__holder
+    .main-footer__inner
+      .main-footer__top
+        .main-footer__box
+          .main-footer-menu.main-footer-menu_type_main
+            each item in [['о нас', 'ПАРКИНГ'], ['КОНТАКТЫ', 'КАК ДОБРАТЬСЯ']]
+              .main-footer-menu__box
+                each link in item
+                  a.main-footer-menu__link(href='#')=link
+          .main-footer-social
+            each link in ['instagram', 'tik-tok']
+              a.main-footer-social__link(class=`main-footer-social__link_type_${link}` href="#")
+          .main-footer__legacy.main-footer__legacy_viewport_desktop
+            span Иностранное унитарное предприятие #[br] «БелВиллесден» УНП 800001064
+            span Юридический адрес: 220024, г. Минск, пер. Асаналиева, 3 #[br] Тел/факс: 207-50 - 45
+          .main-footer__legacy.main-footer__legacy_viewport_tablet
+            span Иностранное унитарное предприятие #[br] «БелВиллесден» УНП 800001064
+
+
+        .main-footer__box.main-footer__box_position_after
+          .main-footer-menu.main-footer-menu_type_policy
+            each item in ['Политика видеонаблюдения', 'ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ']
+              a.main-footer-menu__link(href='#')=item
+
+          .main-footer-menu.main-footer-menu_type_cookies
+            span.main-footer-menu__button.js-customize-cookies-button Настроить cookie
+            a.main-footer-menu__link(href='#') Политика cookie
+
+          .main-footer__info.main-footer__info_viewport_desktop
+            p.main-footer__details Банковские реквизиты: БИК PJCBBY2X р/с #[br] BY18PJCB30120003551000000933 «Приорбанк» ОАО, ЦБУ #[br] 100, г. Минск, ул. Радиальная, 38а УНП 800001064
+            a(href='#' target='_blank').main-footer__developer Поддержка сайта
+
+          .main-footer__legacy.main-footer__legacy_viewport_tablet
+            span Юридический адрес: 220024, г. Минск, пер. Асаналиева, 3 #[br] Тел/факс: 207-50 - 45
+
+      .main-footer__bottom
+        .main-footer__legacy.main-footer__legacy_viewport_mobile
+          span Иностранное унитарное предприятие #[br] «БелВиллесден» УНП 800001064
+          span Юридический адрес: 220024, г. Минск, пер. Асаналиева, 3 #[br] Тел/факс: 207-50 - 45
+
+        .main-footer__info.main-footer__info_viewport_tablet
+          p.main-footer__details Банковские реквизиты: БИК PJCBBY2X р/с #[br] BY18PJCB30120003551000000933 «Приорбанк» ОАО, ЦБУ #[br] 100, г. Минск, ул. Радиальная, 38а УНП 800001064
+          a(href='#' target='_blank').main-footer__developer Поддержка сайта

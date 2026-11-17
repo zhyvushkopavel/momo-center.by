@@ -1,0 +1,62 @@
+.map-shop {
+    cursor: pointer;
+
+    $themes: (
+            'red': #C42818,
+            'green': #8DC63F,
+            'yellow': #FBBB21
+    );
+
+    @each $theme, $value in $themes {
+        &.is-theme-#{$theme} {
+            & .map-shop__visual {
+                fill: $value;
+            }
+
+            .map-section_type_main & .map-shop__facility {
+                fill: $value;
+            }
+
+            & .map-shop__label {
+                fill: if($theme == 'red', white, black);
+            }
+        }
+    }
+
+    &__visual {
+        fill: #989797;
+    }
+
+    &__label {
+        fill: #111;
+        pointer-events: none;
+        font: {
+            family: "Montserrat", sans-serif;
+            weight: 600;
+        }
+        line-height: 20px;
+        text-anchor: middle;
+        dominant-baseline: central;
+    }
+
+    &__info {
+        isolation: isolate;
+        will-change: transform;
+
+        & path,
+        & circle,
+        & rect,
+        & polygon {
+            vector-effect: non-scaling-stroke;
+            shape-rendering: geometricPrecision;
+            isolation: isolate;
+            will-change: transform;
+        }
+    }
+}
+
+.map-shop-ladder-visual {
+    .map-section_type_main & {
+        stroke: #057BCB;
+    }
+}

@@ -1,0 +1,63 @@
+extends ../layout/layout
+
+include ../mixins/_main-section
+include ../mixins/_map-section
+
+block variables
+  -mapType = 'shop';
+
+block layout
+  section.shop-card
+    .shop-card__holder
+      .shop-card__inner
+        h1.shop-card__name Koketka
+        .shop-card__info
+          span.shop-card__floor 2 этаж
+          span.shop-card__label Магазины одежды
+          span.shop-card__map.js-scroll-to-link(data-target='mapSection') Показать на карте
+        img.shop-card__logo(src=`${imagePath}/shop-card-logo.png` alt='')
+
+        .shop-card__box.shop-card__box_type_mode
+          .shop-card__description
+            p Понедельник - Воскресенье: #[strong 10:00-20:00]
+            p обед: #[strong 13:30-14:00, 16:00-16:30]
+            .shop-card-info__box
+              p #[strong Оформление депозитов, кредитов, банковских платежных карт, идентификации кошельков ЮMoney]
+              p Понедельник - Пятница #[strong 10:00-19:00]
+              p Суббота #[strong 10:00-16:00] #[br] обед: #[strong 12:30-13:00]
+
+        .shop-card__box.shop-card__box_type_phone
+          .shop-card-phone
+            -
+              phones = [
+                '+ 375 (17) <strong>316 59 07</strong>',
+                '+ 375 (17) <strong>316 59 08</strong>',
+                '+ 375 (17) <strong>316 59 09</strong>',
+                '+ 375 (17) <strong>316 59 10</strong>',
+                '+ 375 (17) <strong>316 59 11</strong>',
+                '+ 375 (17) <strong>316 49 09</strong>',
+                '+ 375 (17) <strong>316 49 03</strong>',
+              ]
+
+            each item in phones
+              a.shop-card-phone__item(href='tel:+375291111111') !{item}
+
+      .shop-card__annotation
+        h3 Приглашаем в магазин стильной одежды KOKETKA
+        p #[strong Кокетка] — узнаваемый бренд стильной женской одежды с 11-летней историей
+        p Приемлемые цены и сезонные распродажи Задача организации, в особенности же рамки и место обучения кадров  влечет за собой процесс внедрения.
+        - defaultList = ['Элемент списка', 'Элемент списка', 'Элемент списка']
+        ul
+          each item in defaultList
+            li=item
+        p Реализация намеченных плановых заданий в значительной  степени обуславливает создание существенных финансовых и  административных условий.
+        ol
+          each item in defaultList
+            li=item
+
+      .shop-card__picture
+        img(src=`${imagePath}/shop-card-picture.png` alt='')
+
+  +mapSection('shop', 2, 'shop-2-56')
+
+  +mainSection('Похожие магазины', false)

@@ -1,0 +1,44 @@
+@use 'assets/scss/core/config' as config;
+@use 'assets/scss/core/utils/media' as media;
+
+.cookies-setting {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    margin-top: 28px;
+    padding-right: 152px;
+
+    &:before {
+        flex-shrink: 0;
+        padding-right: 12px;
+        width: 130px;
+        font-weight: bold;
+        content: attr(data-heading);
+    }
+
+    @include media.viewport($device: 'tablet-portrait') {
+        margin-top: 20px;
+        padding-right: 82px;
+    }
+
+    @include media.viewport($device: 'mobile') {
+        position: relative;
+        flex-wrap: wrap;
+        padding-right: 72px;
+
+        &:before {
+            margin-bottom: 12px;
+            width: 100%;
+            font-size: 18px;
+            line-height: 24px;
+        }
+    }
+
+    &:first-of-type {
+        margin-top: 0;
+    }
+
+    &__annotation {
+        flex-grow: 1;
+    }
+}

@@ -1,0 +1,217 @@
+@use 'assets/scss/models/layout' as layout;
+@use 'assets/scss/core/config' as config;
+@use 'assets/scss/core/utils/media' as media;
+
+.main-footer {
+    overflow: hidden;
+    color: var(--colorDark);
+    font-size: 12px;
+    line-height: 18px;
+
+    &__holder {
+        @include layout.holder();
+    }
+
+    &__inner {
+        position: relative;
+        border-top: 1px solid rgba(black, .2);
+        padding: 24px 0 12px;
+
+        &:before {
+            position: absolute;
+            bottom: 0;
+            left: 90px;
+            height: 140px;
+            width: 221px;
+            background: url("#{config.$icons}/footer-pattern-small.svg") no-repeat;
+            content: '';
+
+        }
+
+        &:after {
+            position: absolute;
+            top: 16px;
+            right: 22px;
+            height: 225px;
+            width: 363px;
+            background: url("#{config.$icons}/footer-pattern-large.svg") no-repeat;
+            content: '';
+        }
+
+        @include media.viewport($device: 'small-tablet') {
+            padding: 32px 0;
+        }
+
+        @include media.viewport($device: 'tablet-portrait') {
+            &:before {
+                bottom: 24px;
+                left: 0;
+            }
+
+            &:after {
+                top: 24px;
+                right: 0;
+            }
+        }
+
+        @include media.viewport($device: 'mobile') {
+            padding: 20px 0;
+
+            &:before {
+                bottom: -20px;
+                left: -40px;
+            }
+
+            &:after {
+                top: 10px;
+                right: -90px;
+                height: 112px;
+                width: 180px;
+                background-size: cover;
+            }
+        }
+    }
+
+    &__top {
+        display: flex;
+        justify-content: space-between;
+        gap: 36px;
+
+        @include media.viewport($device: 'mobile') {
+            flex-direction: column;
+            gap: 28px;
+        }
+    }
+
+    &__box {
+        position: relative;
+        z-index: 5;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 36px;
+
+        &_position_after {
+            flex-shrink: 0;
+            padding-right: 30px;
+        }
+
+        @include media.viewport($device: 'small-tablet') {
+            &_position_after {
+                padding-right: 0;
+            }
+        }
+
+        @include media.viewport($device: 'tablet-portrait') {
+            gap: 50px;
+
+            &_position_after {
+                width: 350px;
+            }
+        }
+
+        @include media.viewport($device: 'mobile') {
+            gap: 28px;
+
+            &_position_after {
+                gap: 14px;
+                width: 100%;
+            }
+        }
+    }
+
+    &__legacy {
+        display: flex;
+        gap: 16px;
+
+        &_viewport_tablet {
+            display: none;
+        }
+
+        &_viewport_mobile {
+            display: none;
+        }
+
+        @include media.viewport($device: 'small-tablet') {
+            &_viewport_desktop {
+                display: none;
+            }
+
+            &_viewport_tablet {
+                display: block;
+            }
+        }
+
+        @include media.viewport($device: 'mobile') {
+            &_viewport_tablet {
+                display: none;
+            }
+
+            &_viewport_mobile {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+    }
+
+    &__info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        @include media.viewport($device: 'small-tablet') {
+            &_viewport_desktop {
+                display: none;
+            }
+        }
+
+        @include media.viewport($device: 'mobile') {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 24px;
+            margin-top: 12px;
+        }
+    }
+
+    &__developer {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        gap: 6px;
+        height: 24px;
+        color: var(--colorGrey);
+        font-size: 12px;
+        line-height: 16px;
+
+        &:after {
+            height: 13px;
+            width: 35px;
+            background: url("#{config.$icons}/developer-logo.svg") no-repeat;
+            content: '';
+        }
+    }
+
+    &__bottom {
+        display: none;
+        margin-top: 18px;
+
+        @include media.viewport($device: 'small-tablet') {
+            display: block;
+        }
+
+        @include media.viewport($device: 'mobile') {
+            margin-top: 30px;
+        }
+    }
+
+    &__details {
+        @include media.viewport($device: 'small-tablet') {
+            max-width: 460px;
+
+            & br {
+                display: none;
+            }
+        }
+    }
+}

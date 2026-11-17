@@ -1,0 +1,81 @@
+@use 'assets/scss/models/layout' as layout;
+@use 'assets/scss/core/config' as config;
+@use 'assets/scss/core/utils/media' as media;
+
+.index-promo {
+    padding: 32px 0;
+    background-color: white;
+
+    @include media.viewport($device: 'tablet-portrait') {
+        padding: 20px 0;
+    }
+
+    &__holder {
+        @include layout.holder();
+    }
+
+    &__list {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+
+        &:has(.index-promo__link:nth-child(4)) {
+            grid-template-columns: 2fr 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+
+            @include media.viewport($device: 'tablet-portrait') {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @include media.viewport($device: 'mobile') {
+            display: none;
+        }
+    }
+
+
+    &__link {
+        position: relative;
+        border-radius: 20px;
+        display: block;
+        overflow: hidden;
+
+        &:before {
+            transition: right .3s;
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            z-index: 10;
+            height: 25px;
+            width: 29px;
+            background: url("#{config.$icons}/index-arrow.svg") no-repeat;
+            content: '';
+        }
+
+        &:hover:before {
+            right: 12px;
+        }
+
+        .index-promo__list:has(.index-promo__link:nth-child(4)) &:first-of-type {
+            grid-row: span 2;
+
+            @include media.viewport($device: 'tablet-portrait') {
+                grid-column: span 2;
+            }
+        }
+    }
+
+    &__picture {
+        transition: transform .3s;
+        transform: scale3d(1, 1, 1);
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+        object-position: center;
+        vertical-align: top;
+
+        .index-promo__link:hover & {
+            transform: scale3d(1.1, 1.1, 1);
+        }
+    }
+}

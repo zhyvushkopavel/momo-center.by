@@ -1,0 +1,90 @@
+@use 'assets/scss/core/utils/media' as media;
+
+.main-footer-menu {
+    display: flex;
+    font: {
+        size: 14px;
+        weight: bold;
+    }
+    line-height: 20px;
+
+    &_type_main {
+        gap: 30px;
+    }
+
+    &_type_policy {
+        gap: 16px;
+    }
+
+    &_type_cookies {
+        align-items: center;
+        gap: 16px;
+    }
+
+    @include media.viewport($device: 'tablet-portrait') {
+        flex-wrap: wrap;
+
+        &_type_policy {
+            gap: 14px;
+        }
+    }
+
+    @include media.viewport($device: 'mobile') {
+        gap: 10px;
+        font-size: 12px;
+
+        &_type_policy {
+            gap: 4px;
+        }
+
+        &_type_cookies {
+            gap: 24px;
+        }
+    }
+
+    &__box {
+        display: flex;
+        gap: 14px 30px;
+
+        @include media.viewport($device: 'tablet-portrait') {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        @include media.viewport($device: 'mobile') {
+            flex-direction: row;
+            gap: 10px;
+        }
+    }
+
+    &__link {
+        color: var(--colorDark);
+        text-transform: uppercase;
+
+        &:hover {
+            color: var(--colorRed)
+        }
+    }
+
+    &__button {
+        transition: background-color .3s, color .3s;
+        border-radius: 20px;
+        border: 2px solid var(--colorRedButton);
+        display: flex;
+        align-items: center;
+        height: 40px;
+        padding: 0 15px;
+        background-color: var(--colorRedButton);
+        color: white;
+        cursor: pointer;
+
+        &:hover {
+            background-color: white;
+            color: var(--colorRedButton);
+        }
+
+        @include media.viewport($device: 'mobile') {
+            height: 32px;
+        }
+    }
+}

@@ -1,0 +1,50 @@
+$mediaWidthDesktop: 1440px;
+$mediaWidthLaptop: 1366px;
+$mediaWidthTablet: 1280px;
+$mediaWidthSmallTablet: 1024px;
+$mediaWidthTabletPortrait: 992px;
+$mediaWidthMobile: 750px;
+
+@mixin viewport($device) {
+    @if $device == 'desktop' {
+        @media screen and (max-width: $mediaWidthDesktop) {
+            @content;
+        }
+    }
+
+    @if $device == 'laptop' {
+        @media screen and (max-width: $mediaWidthLaptop) {
+            @content;
+        }
+    }
+
+    @if $device == 'tablet' {
+        @media screen and (max-width: $mediaWidthTablet) {
+            @content;
+        }
+    }
+
+    @if $device == 'small-tablet' {
+        @media screen and (max-width: $mediaWidthSmallTablet) {
+            @content;
+        }
+    }
+
+    @if $device == 'tablet-portrait' {
+        @media screen and (max-width: $mediaWidthTabletPortrait) {
+            @content;
+        }
+    }
+
+    @if $device == 'mobile' {
+        @media screen and (max-width: $mediaWidthMobile) {
+            @content;
+        }
+    }
+}
+
+@mixin media-custom($minWidth) {
+    @media screen and (min-width: $minWidth) {
+        @content;
+    }
+}

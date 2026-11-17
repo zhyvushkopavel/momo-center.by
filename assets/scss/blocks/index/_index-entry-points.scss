@@ -1,0 +1,84 @@
+@use 'assets/scss/models/layout' as layout;
+@use 'assets/scss/core/config' as config;
+@use 'assets/scss/core/utils/media' as media;
+
+.index-entry-points {
+    position: relative;
+    z-index: 10;
+    padding: 16px 0 32px;
+    background-color: config.$bgGrey;
+
+    @include media.viewport($device: 'tablet-portrait') {
+        padding: 30px 0;
+    }
+
+    @include media.viewport($device: 'mobile') {
+        padding: 20px 0 0;
+    }
+
+    &__holder {
+        display: flex;
+        gap: 20px;
+
+        @include layout.holder();
+
+        @include media.viewport($device: 'mobile') {
+            gap: 8px;
+            overflow: auto;
+        }
+    }
+
+    &__link {
+        flex: 1 0 0;
+        border-radius: 20px;
+        overflow: hidden;
+        background-color: white;
+
+        @include media.viewport($device: 'tablet-portrait') {
+            border-radius: 0;
+            background-color: transparent;
+        }
+
+        @include media.viewport($device: 'mobile') {
+            flex: 0 0 140px;
+            padding-bottom: 20px;
+        }
+    }
+
+    &__picture {
+        overflow: hidden;
+
+        & img {
+            transition: transform .3s;
+            transform: scale3d(1, 1, 1);
+            max-width: 100%;
+            vertical-align: top;
+
+            .index-entry-points__link:hover & {
+                transform: scale3d(1.1, 1.1, 1);
+            }
+        }
+
+        @include media.viewport($device: 'tablet-portrait') {
+            border-radius: 20px;
+        }
+    }
+
+    &__info {
+        display: block;
+        height: 90px;
+        padding: 30px 16px;
+        color: config.$colorDark;
+        font-size: 14px;
+        line-height: 20px;
+        letter-spacing: 4.5px;
+        text-align: center;
+        text-transform: uppercase;
+
+        @include media.viewport($device: 'tablet-portrait') {
+            height: auto;
+            padding: 20px 0 0;
+            letter-spacing: 1.75px;
+        }
+    }
+}

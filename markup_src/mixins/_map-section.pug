@@ -1,0 +1,1585 @@
+mixin mapSection(type, floor, index)
+  section.map-section#mapSection(class=`map-section_type_${type}` data-index=`${floor ? floor : 1}` data-shop-id=index data-type=type)
+    #tooltipShopItem.map-shop-tooltip
+      span#tooltipShopItemClose.map-shop-tooltip__close
+      img.map-shop-tooltip__picture.js-tooltip-shop-picture(src='' alt='')
+      span.map-shop-tooltip__label.js-tooltip-shop-label
+      a.map-shop-tooltip__link.js-tooltip-shop-link(href='') Подробнее
+    script.
+        shopsInfoListView = {
+            'shop-2-48': {
+                'name': 'Marko',
+                'image': '/upload/iblock/07d/qolwd38tjf5m10e0s4bykj6e4m30olvs.jpg',
+                'link': '/shops/marko/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-2-50': {
+                'name': 'Marko',
+                'image': '/upload/iblock/07d/qolwd38tjf5m10e0s4bykj6e4m30olvs.jpg',
+                'link': '/shops/marko-/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-2-49': {
+                'name': 'TODO',
+                'image': '/upload/iblock/ffd/ghw1gy62lvyfu4omt5flkst8j1fmps1n.png',
+                'link': '/shops/todo_todo/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '9',
+                'nameRotate': '0'
+            },
+            'shop-2-56': {
+                'name': 'MEGATOP',
+                'image': '/upload/iblock/2d0/zska83iv1f3vths3onxg3htp0q93ca8g.jpg',
+                'link': '/shops/megatop-1/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '16',
+                'nameRotate': '0'
+            },
+            'shop-2-90': {
+                'name': 'SCORPIONE',
+                'image': '/upload/iblock/549/eqegiow19t4h7hbu15ayv3eugeu15g6b.jpg',
+                'link': '/shops/scorpione/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '10',
+                'nameRotate': '0'
+            },
+            'shop-2-93': {
+                'name': 'Shagovita',
+                'image': '/upload/iblock/3ea/xb2g52jzwwafuo220i8glaai4s69c3e5.jpg',
+                'link': '/shops/shagovita/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '12',
+                'nameRotate': ''
+            },
+            'shop-2-99.1': {
+                'name': 'BELWEST',
+                'image': '/upload/iblock/658/wpcb4ifi9ykaitypc4ljgq2ts2ibegdq.jpg',
+                'link': '/shops/belwest/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-2-98': {
+                'name': 'ОФИСТОН Маркет',
+                'image': '/upload/iblock/f1f/8hhi8z3gk4662y1c9uq583zr1v7x6elv.png',
+                'link': '/shops/magazin-2-98/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-2-68': {
+                'name': 'ДЕТМИР',
+                'image': '/upload/iblock/b8b/3bhygtdn2lmvsmolgqoqx6rhuxtw3icm.png',
+                'link': '/shops/magazin-68/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '16',
+                'nameRotate': '0'
+            },
+            'shop-2-82': {
+                'name': 'ASKONA',
+                'image': '/upload/medialibrary/f52/bnhfakg33j4q67d3zjzuhim5mjd783k1.png',
+                'link': '/shops/shop-2-82/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-2-69': {
+                'name': 'Постелька',
+                'image': '/upload/iblock/118/znk61m5hmso5t5w2hc3jceqtrdocp30i.png',
+                'link': '/shops/postelnoe/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '9',
+                'nameRotate': '0'
+            },
+            'shop-2-70': {
+                'name': 'ПОЛЕ КВЕТАК',
+                'image': '/upload/iblock/9e1/c9329btgo9gyvf0wavbwr7m29pzsbxe9.png',
+                'link': '/shops/magazin-70/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-2-67': {
+                'name': 'Krutella Kids',
+                'image': '/upload/iblock/0b7/s7domy06hcjrwzh68wt2b3a861dgido2.png',
+                'link': '/shops/krutella-kids/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '9',
+                'nameRotate': '0'
+            },
+            'shop-2-10': {
+                'name': 'Игрушки',
+                'image': '/upload/iblock/fea/xasv1k3bb2ejn91dbsz3vsqe5ugb2rdo.png',
+                'link': '/shops/razvivayushchie-igrushki/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '10',
+                'nameRotate': '90'
+            },
+            'shop-1-44': {
+                'name': 'CINNABON',
+                'image': '/upload/iblock/154/5e6eqznnv3v9rfkdxspalrr6bl1gkajm.jpg',
+                'link': '/shops/cinnabon/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '8',
+                'nameRotate': '0'
+            },
+            'shop-1-23.2': {
+                'name': 'Diamante',
+                'image': '/upload/iblock/37a/af4jm22nt4jlc0bpidxugwjlo1uvog6v.jpg',
+                'link': '/shops/diamante/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '12',
+                'nameRotate': '0'
+            },
+            'shop-1-22': {
+                'name': 'ZIKO',
+                'image': '/upload/iblock/c34/3absp1lrdyh206pcfdnc72cpvw8mqqn6.png',
+                'link': '/shops/ziko/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-1-3': {
+                'name': '7 КАРАТ',
+                'image': '/upload/medialibrary/5a6/ggtye9c6ugywv4sg6gwihzdk1y1p2c1i.png',
+                'link': '/shops/7-karat/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '9',
+                'nameRotate': '0'
+            },
+            'shop-1-5': {
+                'name': 'XISTORE',
+                'image': '/upload/medialibrary/7f1/tw0ksj7bqy0vjjaohoiaspplx188cq3o.png',
+                'link': '/shops/xistore-1/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '12',
+                'nameRotate': '-45'
+            },
+            'shop-1-21': {
+                'name': 'ORO',
+                'image': '/upload/iblock/72b/mzgldiw0g8h6l3r6fi8or2wm5vvs2aem.png',
+                'link': '/shops/magazin-21/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-1-22.2': {
+                'name': 'Часы',
+                'image': '/upload/iblock/2bd/4k8ku8zrnherc1s89pr53p310nw0qvr9.jpg',
+                'link': '/shops/planeta-podarkov/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '12',
+                'nameRotate': '0'
+            },
+            'shop-1-23.4': {
+                'name': 'ЗОЛОТОВ',
+                'image': '/upload/iblock/f0e/0wql1gr9zblqm62vndqs4yrwb9tltkfj.png',
+                'link': '/shops/zolotov/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '9',
+                'nameRotate': '0'
+            },
+            'shop-2-91': {
+                'name': 'Galanteya',
+                'image': '/upload/iblock/a9b/ox8cpkc70kkraah2b4y5ap0pmfn0eoxe.png',
+                'link': '/shops/galanteya-/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '11',
+                'nameRotate': '0'
+            },
+            'shop-2-53': {
+                'name': 'PROPAGANDA',
+                'image': '/upload/medialibrary/658/pnv1jpwss5gxi0oz56i0i9puxosq70ep.png',
+                'link': '/shops/propaganda/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '8',
+                'nameRotate': '0'
+            },
+            'shop-2-57': {
+                'name': 'BAG Street',
+                'image': '/upload/iblock/066/oq347vn15a9ge2a1kej98pcnfoa1c2kv.png',
+                'link': '/shops/bag-street/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '9',
+                'nameRotate': '0'
+            },
+            'shop-1-23': {
+                'name': 'Svarovski ',
+                'image': '/upload/iblock/8a2/eu5l3hf2177r3k7l83w3bs1ai5o62cyb.jpg',
+                'link': '/shops/svarovski/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '7',
+                'nameRotate': '0'
+            },
+            'shop-1-23.1': {
+                'name': 'SH jewerly',
+                'image': '',
+                'link': '/shops/sh_jewerly/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '8',
+                'nameRotate': '0'
+            },
+            'shop-2-94.1': {
+                'name': 'Botti',
+                'image': '/upload/medialibrary/f50/vje4w3r6ugcrwn4iq5179jovr7mpua0z.jpg',
+                'link': '/shops/magazin-2-94-2/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-2-92.1': {
+                'name': 'Silmaril',
+                'image': '/upload/iblock/568/1l69ms1m9bl5h6sb2bvu2glqdq481mkm.png',
+                'link': '/shops/golovnye-ubory/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '9',
+                'nameRotate': '35'
+            },
+            'shop-2-55.1': {
+                'name': 'Скоро',
+                'image': '/upload/iblock/118/znk61m5hmso5t5w2hc3jceqtrdocp30i.png',
+                'link': '/shops/skoro-otkrutie-magazina/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '12',
+                'nameRotate': '0'
+            },
+            'shop-1-17': {
+                'name': 'MILE',
+                'image': '/upload/iblock/53d/nxv13bwo3c5csenf1qds4w9ei1ekn4le.jpg',
+                'link': '/shops/mile/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '16',
+                'nameRotate': '0'
+            },
+            'shop-2-99': {
+                'name': 'MINISO',
+                'image': '/upload/iblock/bb2/5soupfszc7fpy3hwfgnvf3gsigc4nhfc.png',
+                'link': '/shops/miniso/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-1-34': {
+                'name': 'Мила',
+                'image': '/upload/iblock/a2d/vq0vj5l6ezc9rkx0klbp6elfs3c3xn5w.jpg',
+                'link': '/shops/mila/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '12',
+                'nameRotate': '0'
+            },
+            'shop-2-103': {
+                'name': 'Milavitsa',
+                'image': '/upload/iblock/b41/0ajvlopspycj2c7on9kwvo170a8tncxh.jpg',
+                'link': '/shops/milavitsa/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-2-102': {
+                'name': 'Verally',
+                'image': '/upload/iblock/adf/yq8k0cti6ipkj8ipc6kccgjwxsnpovd8.jpg',
+                'link': '/shops/verally/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-2-88': {
+                'name': 'СПОРТМАСТЕР',
+                'image': '/upload/iblock/88d/3obvce6l2qmix7eg3nejdq1kt9ub5tq1.jpg',
+                'link': '/shops/sportmaster/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '16',
+                'nameRotate': '0'
+            },
+            'shop-2-84': {
+                'name': 'Adidas',
+                'image': '/upload/iblock/ec7/gx66zineou9vgoyteov18f6al7sjmj70.jpg',
+                'link': '/shops/adidas/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-1-8.2': {
+                'name': 'ПроСпорт',
+                'image': '/upload/iblock/695/gmoocj2uw1hm8y61qnwcb7g3lm82bodg.png',
+                'link': '/shops/sportivnoe-pitanie/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '8',
+                'nameRotate': '0'
+            },
+            'shop-1-1': {
+                'name': 'D&F',
+                'image': '/upload/iblock/68b/2cqpk7q63gj9jagtvbacl4o9hj58c0ra.jpg',
+                'link': '/shops/cybpe-defacto/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '16',
+                'nameRotate': '0'
+            },
+            'shop-1-2.1': {
+                'name': 'Царское золото',
+                'image': '/upload/iblock/f30/jaeygrdvctxd8ciw0g2uzo2x0gydpeew.jpg',
+                'link': '/shops/carskoe-zoloto/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '8',
+                'nameRotate': '0'
+            },
+            'shop-1-4': {
+                'name': 'COLIN\'S',
+                'image': '/upload/iblock/33c/m3rgjzo8bxyf218pq1ybeczkenasjsyq.jpg',
+                'link': '/shops/colin-s/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-1-6': {
+                'name': 'LC WAIKIKI',
+                'image': '/upload/iblock/250/rn1ie3jrg5jo0cw1431ejul60xgghqbu.jpg',
+                'link': '/shops/lc-waikiki/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '16',
+                'nameRotate': '0'
+            },
+            'shop-2-51': {
+                'name': 'ТВОЕ',
+                'image': '/upload/iblock/161/bksjc0edcp6wqfbph5yw0x6gafhqn5bo.jpg',
+                'link': '/shops/tvoe/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-2-52': {
+                'name': 'Miss Mix',
+                'image': '/upload/iblock/c1e/fmw417i2se51p0th1ibzoov8oldv18rc.jpg',
+                'link': '/shops/miss-mix-/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-2-54': {
+                'name': 'MAKEY',
+                'image': '/upload/medialibrary/c75/dke76vc01237fvxipxpn6f1a3kz4ldqn.png',
+                'link': '/shops/makey/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '10',
+                'nameRotate': '0'
+            },
+            'shop-2-74': {
+                'name': 'CONTE',
+                'image': '/upload/iblock/b3f/amx1xgqa9k5c916sjbuq87i0xz3aa0hj.png',
+                'link': '/shops/conte/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '16',
+                'nameRotate': '0'
+            },
+            'shop-2-75': {
+                'name': 'JAS',
+                'image': '/upload/iblock/537/x8jve0a0a6jn3lhw0p8hg6qy2zk8q3le.jpg',
+                'link': '/shops/jas/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-2-76': {
+                'name': 'PANDA',
+                'image': '/upload/medialibrary/ba1/45gv9o8260l590mo1b337v45l06q91yw.png',
+                'link': '/shops/panda/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '13',
+                'nameRotate': '0'
+            },
+            'shop-2-77': {
+                'name': 'La Furia',
+                'image': '/upload/iblock/106/tg5bv57s9rehspe9o9y4zmmrfinnx1hh.png',
+                'link': '/shops/la-furia/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-2-78': {
+                'name': 'LUBAWA',
+                'image': '/upload/iblock/14f/9mxkfu3q913caseb7tznbqp8dpvuaxqo.jpg',
+                'link': '/shops/lubawa/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-2-80': {
+                'name': 'Fashion Protest',
+                'image': '/upload/iblock/e44/vjpq99wh50sn7egou8r5n4821rqe5wi7.jpg',
+                'link': '/shops/fashion-protest/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '9',
+                'nameRotate': '0'
+            },
+            'shop-2-81': {
+                'name': 'VSco_',
+                'image': '/upload/iblock/5d8/jpywh3avdwewhbcgjy6rdrubr9hmfbxu.jpg',
+                'link': '/shops/vsco_/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-2-83': {
+                'name': 'P-STORE',
+                'image': '/upload/iblock/f33/w609xy0xfer1dh5urj1enl3dk9fg2a0r.png',
+                'link': '/shops/p_store/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-2-92': {
+                'name': 'ELIZ',
+                'image': '/upload/iblock/12c/x1j4tbf1gw9p8vsbazksq66w85r9utu5.jpg',
+                'link': '/shops/eliz/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-2-94': {
+                'name': 'Sister\'s',
+                'image': '/upload/iblock/964/54nuu2paaiwaabf2ljhvzj7dmullffyb.jpg',
+                'link': '/shops/sisters/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-2-95': {
+                'name': 'O\'STIN men',
+                'image': '/upload/iblock/ad9/bu4wo6v3xw9gm0gb1rt73tq7srtw9zoc.jpg',
+                'link': '/shops/o-stin-men/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '14',
+                'nameRotate': '-45'
+            },
+            'shop-2-101': {
+                'name': 'O\'STIN  women',
+                'image': '/upload/iblock/ad9/bu4wo6v3xw9gm0gb1rt73tq7srtw9zoc.jpg',
+                'link': '/shops/o-stin-women/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '12',
+                'nameRotate': '0'
+            },
+            'shop-2-104': {
+                'name': 'Mercury',
+                'image': '/upload/iblock/890/x7196ysn3ag4np1nd9d9gp08z846pm5w.jpg',
+                'link': '/shops/mercury/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-2-85': {
+                'name': 'Брестские',
+                'image': '/upload/iblock/de0/8wql07e8af2hs2kt1on1qak7fonvhy1x.png',
+                'link': '/shops/magazin-belja/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '13',
+                'nameRotate': '0'
+            },
+            'shop-1-7': {
+                'name': 'ЭЛЕКТРОСИЛА',
+                'image': '/upload/iblock/2bc/2u7bd1qph6o6gm2w18rtgpfxxnxfftn6.jpg',
+                'link': '/shops/elektrosila/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '15',
+                'nameRotate': '0'
+            },
+            'shop-2-98.1': {
+                'name': 'Smart Vend',
+                'image': '/upload/medialibrary/dc3/tmkgqfuvceblx0gi5yg68oio9bco4ytj.png',
+                'link': '/shops/igrovue-avtomatu/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '8',
+                'nameRotate': '0'
+            },
+            'shop-1-7.2': {
+                'name': 'Goodok',
+                'image': '/upload/iblock/8e8/rjnzdr10am3r5r9p12294056lrugnyb2.jpg',
+                'link': '/shops/goodok-by/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '9',
+                'nameRotate': '0'
+            },
+            'shop-1-8.1': {
+                'name': 'Anycase',
+                'image': '/upload/iblock/73d/hl3wl5ham9une31xi5lizihbfqng7vw3.jpg',
+                'link': '/shops/enikeys/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '8',
+                'nameRotate': '0'
+            },
+            'shop-2-69.1': {
+                'name': 'Мобильные штучки',
+                'image': '/upload/medialibrary/393/ovuju5saw4h3r8qn0t2cdox1bg2l6osl.png',
+                'link': '/shops/mobilnye-shtuchki/',
+                'isAvailable': false,
+                'theme': '',
+                'nameFontSize': '',
+                'nameRotate': ''
+            },
+            'shop-1-29': {
+                'name': 'МТС',
+                'image': '/upload/iblock/8c2/5np1ylwn6b84pxsgyrii9zh0o9oxqp7l.jpg',
+                'link': '/shops/mts/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '11',
+                'nameRotate': '0'
+            },
+            'shop-1-30': {
+                'name': 'На связи',
+                'image': '/upload/iblock/df1/h9z744h5612qrv704ai6dzwzmn1i21nd.jpg',
+                'link': '/shops/na-svyazi/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '9',
+                'nameRotate': '-90'
+            },
+            'shop-1-31': {
+                'name': 'А1',
+                'image': '/upload/iblock/ac8/qlrrrw7ojfgt7sif4tira3vf89a2vesg.jpg',
+                'link': '/shops/a1/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-1-25.2': {
+                'name': 'ZEFIR',
+                'image': '/upload/iblock/178/brffqzwlthkzst6j5hc6o5g2wlfm6knn.jpg',
+                'link': '/shops/beauty-studio-zefir/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '12',
+                'nameRotate': '-45'
+            },
+            'shop-1-25.3': {
+                'name': 'MIMI Kids',
+                'image': '/upload/iblock/608/4m6fss53wh93g9q8idfbaitbj6wbvx91.jpg',
+                'link': '/shops/mimi-kids/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '8',
+                'nameRotate': '-45'
+            },
+            'shop-1-26': {
+                'name': 'Mersi',
+                'image': '/upload/iblock/6bc/x9vnwlndnp47jznzruzmn9qwul4goefc.jpg',
+                'link': '/shops/beauty-bar-mersi/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '10',
+                'nameRotate': '0'
+            },
+            'shop-1-37': {
+                'name': ' WDL оптика',
+                'image': '/upload/iblock/991/c8f9i4602i34idum5n5sod9rj7vz3ydr.jpg',
+                'link': '/shops/optika-wdl/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '12',
+                'nameRotate': '0'
+            },
+            'shop-1-32': {
+                'name': 'Аптека',
+                'image': '/upload/iblock/667/j39l68xsipo3plj101esmobn44h76r6s.png',
+                'link': '/shops/apteka-inlek/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '11',
+                'nameRotate': '0'
+            },
+            'shop-2-82.1': {
+                'name': 'ASKONA',
+                'image': '/upload/iblock/361/xdoabis03wbcqbzhb3hn5hkiqysspeax.jpg',
+                'link': '/shops/askona/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '12',
+                'nameRotate': '0'
+            },
+            'shop-1-8.3': {
+                'name': 'Крама',
+                'image': '/upload/iblock/f64/1621aex9v8yv67ll80twetkkokklf16z.jpg',
+                'link': '/shops/zyalyenaya-krama/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '10',
+                'nameRotate': '0'
+            },
+            'shop-1-20': {
+                'name': 'Yves Rocher',
+                'image': '/upload/iblock/383/f0tns7mmiqfg9esp9g2tnapuauxqy6df.png',
+                'link': '/shops/yves-rocher/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '9',
+                'nameRotate': '0'
+            },
+            'shop-1-21.1': {
+                'name': 'Azmirli',
+                'image': '/upload/iblock/1e1/yasbeapbp62dushzi1pew7a6b6x69hhu.jpg',
+                'link': '/shops/azmirli/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '9',
+                'nameRotate': '0'
+            },
+            'shop-1-22.1': {
+                'name': 'iParfum',
+                'image': '',
+                'link': '/shops/iparfum/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '9',
+                'nameRotate': '0'
+            },
+            'shop-1-21.2': {
+                'name': 'Jewels',
+                'image': '',
+                'link': '/shops/capsula-jewels/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '10',
+                'nameRotate': '0'
+            },
+            'shop-1-26.1': {
+                'name': 'Parfum',
+                'image': '',
+                'link': '/shops/sense-parfum/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '10',
+                'nameRotate': '0'
+            },
+            'shop-1-42': {
+                'name': 'DNK',
+                'image': '/upload/iblock/914/xmcbsb783dffha2d1d48igyscg5os77l.png',
+                'link': '/shops/dnk/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '12',
+                'nameRotate': '0'
+            },
+            'shop-1-39': {
+                'name': 'MISSHA',
+                'image': '/upload/iblock/99e/snjaw1ziuhqxp42ekxf1p81e4042fb5x.png',
+                'link': '/shops/missha/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '11',
+                'nameRotate': '0'
+            },
+            'shop-1-36': {
+                'name': 'Белита-Витэкс',
+                'image': '/upload/iblock/c67/dpd5tj2q2in7yo0drpr1jehgwf2a3hif.png',
+                'link': '/shops/belita-viteks/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '10',
+                'nameRotate': '0'
+            },
+            'shop-1-41': {
+                'name': 'BEAUTY',
+                'image': '/upload/iblock/c73/95nwd8f3wnxz37qxnvkrdqpn3wh70e06.png',
+                'link': '/shops/planeta-kosmetiki/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '10',
+                'nameRotate': '0'
+            },
+            'shop-1-40': {
+                'name': 'H&B',
+                'image': '/upload/iblock/eaa/bjsfrgfv9oiry0rfaw2u79zg6pbt5zm2.png',
+                'link': '/shops/h-b/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '12',
+                'nameRotate': '0'
+            },
+            'shop-2-42.1': {
+                'name': 'Очки',
+                'image': '',
+                'link': '/shops/stilnyy-look/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '11',
+                'nameRotate': '35'
+            },
+            'shop-1-19': {
+                'name': 'Приорбанк',
+                'image': '/upload/iblock/82c/wz1opikpzd03szxkvvi8tchykijrv7y1.jpg',
+                'link': '/shops/pov-priorbank/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '12',
+                'nameRotate': '0'
+            },
+            'shop-1-27.1': {
+                'name': 'ВТБанк',
+                'image': '/upload/iblock/b4c/1ps2gf8v58j5ac8adhdrh9lr55koawl8.jpg',
+                'link': '/shops/vtbank/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '10',
+                'nameRotate': '0'
+            },
+            'shop-1-35': {
+                'name': 'МТБанк',
+                'image': '/upload/iblock/d88/rbk0bx0zikj5po46oo9jp6s792ffzvdh.jpg',
+                'link': '/shops/mtbank/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '12',
+                'nameRotate': '0'
+            },
+            'shop-2-99.2': {
+                'name': 'Приорбанк',
+                'image': '/upload/iblock/82c/wz1opikpzd03szxkvvi8tchykijrv7y1.jpg',
+                'link': '/shops/priorbank/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '10',
+                'nameRotate': '-90'
+            },
+            'shop-2-86': {
+                'name': 'Белгазпромбанк',
+                'image': '/upload/iblock/766/60b27l5r69e2h6nitagrnm80od9r3gf4.jpg',
+                'link': '/shops/belgazprombank/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '6',
+                'nameRotate': '0'
+            },
+            'shop-2-87': {
+                'name': 'МТБанк',
+                'image': '/upload/iblock/d88/rbk0bx0zikj5po46oo9jp6s792ffzvdh.jpg',
+                'link': '/shops/mtbank-obsluzhivanie-yur-lits/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '8',
+                'nameRotate': '0'
+            },
+            'shop-2-100': {
+                'name': 'БелВЭБ',
+                'image': '/upload/iblock/6fc/z882xh78d9jl4jdrrhqom0n7bgd384yz.jpg',
+                'link': '/shops/belveb/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-1-6.1': {
+                'name': 'Ремонт',
+                'image': '/upload/iblock/4ca/b60r5zrllpr0zn7baf9c9w816ksky1ni.jpg',
+                'link': '/shops/remont-tekhniki-ay-pochinyu-/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '8',
+                'nameRotate': '0'
+            },
+            'shop-1-40.1': {
+                'name': 'Колбасы',
+                'image': '/upload/iblock/f98/0xazfn29fkewcz0lel9lcbd12ouqfja3.jpg',
+                'link': '/shops/bychok-pyatochok/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '8',
+                'nameRotate': '0'
+            },
+            'shop-1-9': {
+                'name': 'Ремонт',
+                'image': '/upload/iblock/f57/vfye2wy7j6dedhb3i9cnz0ztxv9vurab.jpg',
+                'link': '/shops/atele-po-remontu-odezhdy-/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '6',
+                'nameRotate': '0'
+            },
+            'shop-1-10': {
+                'name': 'Фото',
+                'image': '/upload/iblock/9bb/izcdtb483cdj5v4zwy5r89imumu1m59a.jpg',
+                'link': '/shops/tsifrovoy-foto-ekspress/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '8',
+                'nameRotate': '0'
+            },
+            'shop-1-13.2': {
+                'name': 'Кальяны',
+                'image': '/upload/iblock/c26/57thc5y775gr2vfqq7fn2j3bo6gk5kyz.png',
+                'link': '/shops/kalyannaya-respublika/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '8',
+                'nameRotate': '0'
+            },
+            'shop-1-1.1': {
+                'name': 'LAVAZZA',
+                'image': '/upload/medialibrary/e83/rzb2iv1i42mmk03fextg6jnk8gtzzkij.png',
+                'link': '/shops/lavazza/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '8',
+                'nameRotate': '0'
+            },
+            'shop-1-13': {
+                'name': 'ТЬЕРРИ',
+                'image': '/upload/iblock/e2b/uhwmez1q1099962otgc9s9q4oiiy2i3l.jpg',
+                'link': '/shops/konditerskaya-terri/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '9',
+                'nameRotate': '-45'
+            },
+            'shop-1-15': {
+                'name': 'Васильки',
+                'image': '/upload/iblock/648/p6e0l9a4dnwfp7xkiqeszj0344flldfd.jpg',
+                'link': '/shops/restoran-vasilki/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-1-18': {
+                'name': 'Kinza',
+                'image': '/upload/iblock/ea3/dmcr391f4ke7rwq5qwfusffyuta2wdyp.jpg',
+                'link': '/shops/kinza/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-1-28': {
+                'name': 'Hotfix',
+                'image': '/upload/iblock/adc/j53rvazcw30kwlu3v99jev739xeng0cq.jpg',
+                'link': '/shops/hotfix/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '11',
+                'nameRotate': '-45'
+            },
+            'shop-2-45': {
+                'name': 'Хинкальня',
+                'image': '/upload/iblock/f80/zybe3af5cjy2xjhsiz7gekxy9tcysunk.jpg',
+                'link': '/shops/khinkalnya/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-2-59': {
+                'name': 'KFC',
+                'image': '/upload/iblock/d05/9g9bysc1tc65qn63ylg8n5dw25nssnc4.jpg',
+                'link': '/shops/kfc/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-1-16.2': {
+                'name': 'WINE&SPIRITS',
+                'image': '',
+                'link': '/shops/winespirits/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '9',
+                'nameRotate': '-45'
+            },
+            'shop-2-46': {
+                'name': 'Mark Formelle',
+                'image': '/upload/iblock/066/qq2di8qs485vvpri6klg8f2syi6tzl1j.png',
+                'link': '/shops/MF2/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '16',
+                'nameRotate': '0'
+            },
+            'shop-2-66': {
+                'name': 'ПИЦЦА ТЕМПО',
+                'image': '/upload/iblock/34c/svsa86gghgn171b8pzgdvk90k5acr23y.jpg',
+                'link': '/shops/pizza-tempo/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '12',
+                'nameRotate': '90'
+            },
+            'shop-2-65': {
+                'name': 'Papa Doner',
+                'image': '/upload/medialibrary/ab0/l17mn70t0d4wffhj1kr60h8slylq76ko.jpg',
+                'link': '/shops/papa_doner/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '12',
+                'nameRotate': '90'
+            },
+            'shop-2-64': {
+                'name': 'Cafe Nha Trang',
+                'image': '/upload/iblock/c62/lftz8c55w8xnxu646o2w09ekcvd8ya9i.jpg',
+                'link': '/shops/nha-trang/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '9',
+                'nameRotate': '90'
+            },
+            'shop-2-62': {
+                'name': 'Mak.by',
+                'image': '/upload/medialibrary/dc3/3135ad5nm2btp9x1329v101rq1g2297b.jpg',
+                'link': '/shops/%D0%9A%D0%A1%D0%91/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '18',
+                'nameRotate': '60'
+            },
+            'shop-2-60': {
+                'name': 'PAD THAI',
+                'image': '/upload/medialibrary/532/1lsfxtf9s8ogpnfwfewr7d9suxft9ymj.jpg',
+                'link': '/shops/padthai/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '14',
+                'nameRotate': '10'
+            },
+            'shop-2-61': {
+                'name': 'МАМА ДОМА',
+                'image': '/upload/iblock/417/uvftqkp1gy9k5ee95gyqrzgyt0ubcog1.png',
+                'link': '/shops/mama-doma/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '11',
+                'nameRotate': '30'
+            },
+            'shop-2-73': {
+                'name': 'ДЕТЛАНДИЯ',
+                'image': '/upload/iblock/ed7/xg0i0o3azsalnq1reybaltqxd8zhujtj.jpg',
+                'link': '/shops/detlandiya-detskiy-tsentr-/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '16',
+                'nameRotate': '0'
+            },
+            'shop-1-27': {
+                'name': 'Кравт',
+                'image': '/upload/iblock/817/cy171ax2ti7xq72ne0682dp72a3ophmh.jpg',
+                'link': '/shops/magazin-27/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-1-43': {
+                'name': 'Цветы',
+                'image': '/upload/iblock/781/ditsobvi118fmfvhjq8r3tkwmrrokpgf.jpg',
+                'link': '/shops/salon-tsvetov-iris/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '11',
+                'nameRotate': '0'
+            },
+            'shop-1-23.3': {
+                'name': 'ZARINA',
+                'image': '/upload/iblock/7a9/uct1s1963dcqhkb7x6ot67lfzavfqm0p.png',
+                'link': '/shops/magazin-23-3/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '16',
+                'nameRotate': '0'
+            },
+            'shop-1-38': {
+                'name': 'OZ',
+                'image': '/upload/iblock/396/8ouj0g7jagqri9tjmwwhkvxau9k2dar7.png',
+                'link': '/shops/magazin-38/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '12',
+                'nameRotate': '0'
+            },
+            'shop-1-33': {
+                'name': 'Доктор Вет',
+                'image': '/upload/iblock/428/a2007ymet392gslkwt9422ftiekc47y8.png',
+                'link': '/shops/doktor-vet/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '14',
+                'nameRotate': '-90'
+            },
+            'shop-1-14.1': {
+                'name': 'Специи',
+                'image': '/upload/iblock/574/o7ezldukaqohllq0oyqa0vofq5lbfa2w.jpg',
+                'link': '/shops/orger/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '10',
+                'nameRotate': '0'
+            },
+            'shop-1-12': {
+                'name': 'Портатив',
+                'image': '',
+                'link': '/shops/portative/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '10',
+                'nameRotate': '-90'
+            },
+            'shop-1-11': {
+                'name': 'Vino&Vino',
+                'image': '/upload/iblock/c4d/o7e93vwl876jmj8mf3wfd12mz0u64asv.jpg',
+                'link': '/shops/vino-vino/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '11',
+                'nameRotate': '45'
+            },
+            'shop-1-8.A': {
+                'name': 'Химчистка',
+                'image': '/upload/iblock/e7f/m85ak5i6yx3sor5lpb55wx50bfuv0he3.jpg',
+                'link': '/shops/khimchistka-akvarel/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '5',
+                'nameRotate': '90'
+            },
+            'shop-1-8.B': {
+                'name': 'Ключи',
+                'image': '/upload/iblock/47a/1smdk1uzo6nv4p2slvu3lx3za79npp8h.jpg',
+                'link': '/shops/izgotovlenie-klyuchey-sam-masters/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '6',
+                'nameRotate': '90'
+            },
+            'shop-1-16': {
+                'name': 'ГИППО',
+                'image': '/upload/iblock/665/hytupmm5p0drbj20k7qnk6tz5fn80yf6.jpg',
+                'link': '/shops/gippo/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '16',
+                'nameRotate': '0'
+            },
+            'shop-2-58': {
+                'name': 'Coffee Green',
+                'image': '/upload/iblock/744/i4se4zo6i49jns8fcz715dn0belk8c4p.jpg',
+                'link': '/shops/coffee-green/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '8',
+                'nameRotate': '0'
+            },
+            'shop-2-42.2': {
+                'name': 'Teleport',
+                'image': '/upload/iblock/587/tx1km58uitjn8eq2t2ciazz1nb7coraf.jpg',
+                'link': '/shops/virtualnaya-realnost/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '10',
+                'nameRotate': '0'
+            },
+            'shop-2-93.2': {
+                'name': 'LOTUS',
+                'image': '/upload/medialibrary/a59/lrbs6dblm4okmo9nbfftf0f311804rt6.png',
+                'link': '/shops/lotus-bubble-tea/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '10',
+                'nameRotate': '0'
+            },
+            'shop-2-93.1.0': {
+                'name': 'PON-PUSHKA',
+                'image': '/upload/medialibrary/43c/tb19vyyn6x7ubond7aaae1s91pw9p3w9.png',
+                'link': '/shops/pon-pushka/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '8',
+                'nameRotate': '0'
+            },
+            'shop-2-94.3': {
+                'name': 'Bag Story',
+                'image': '/upload/iblock/d3b/109qj3z62w5qjeego2v60pkesiz38yfu.png',
+                'link': '/shops/bag-story/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '9',
+                'nameRotate': '0'
+            },
+            'shop-2-102.1': {
+                'name': 'Coral Travel',
+                'image': '/upload/iblock/0c8/n3fvpr09d85e79tmzfn7qssji7kzfjlf.jpg',
+                'link': '/shops/coral-travel/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '8',
+                'nameRotate': '0'
+            },
+            'shop-2-86.2': {
+                'name': 'Signet',
+                'image': '/upload/iblock/e62/emxgoinp3crnsl0dxgi5zjzvr0lz0084.jpg',
+                'link': '/shops/elektronnye-sigarety-signet-/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '12',
+                'nameRotate': '0'
+            },
+            'shop-2-90.1': {
+                'name': 'Оптика',
+                'image': '',
+                'link': '/shops/optika-green/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '12',
+                'nameRotate': '0'
+            },
+            'shop-1-7.3': {
+                'name': 'Белнефтестрах ',
+                'image': '/upload/iblock/8bb/r3fvuiakrt6t3l81fwobnfwqnt0z2a8t.jpg',
+                'link': '/shops/strakhovanie/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '6',
+                'nameRotate': '0'
+            },
+            'shop-1-28.1': {
+                'name': 'СкаутПарк',
+                'image': '/upload/iblock/f7c/jywgr94wlj8awi94x33402z0jz2y3vux.png',
+                'link': '/shops/verevochnyy-gorodok/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '8',
+                'nameRotate': '0'
+            },
+            'shop-1-8.4': {
+                'name': 'Фурнитура',
+                'image': '/upload/medialibrary/c1c/q052wzzjm5v85omjwv70nuxnmnlawves.png',
+                'link': '/shops/shveynaya-furnitura/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '6',
+                'nameRotate': '0'
+            },
+            'shop-1-13.3': {
+                'name': 'Dubai',
+                'image': '',
+                'link': '/shops/orekhi-sukhofrukty-dubai/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '9',
+                'nameRotate': '0'
+            },
+            'shop-1-13.1': {
+                'name': 'Смаката',
+                'image': '/upload/iblock/2f1/zc5irip1fy11judevj11t19jab47d86s.jpg',
+                'link': '/shops/orekhi-sukhofrukty-smakata/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '9',
+                'nameRotate': '0'
+            },
+            'shop-1-16.5': {
+                'name': 'El Plaza',
+                'image': '/upload/iblock/23a/2ctv8kfdbm9lymdv8boogslz5hm1jwbg.jpg',
+                'link': '/shops/elektronnye-sigarety-el-plaza/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '10',
+                'nameRotate': '0'
+            },
+            'shop-1-41.1': {
+                'name': 'Торты',
+                'image': '/upload/iblock/59a/gdohwax79lxu5qyf20oae1y8qf32hoep.png',
+                'link': '/shops/kusochek-schastya/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '10',
+                'nameRotate': '0'
+            },
+            'shop-1-19.1': {
+                'name': 'Зефир',
+                'image': '/upload/iblock/112/r9a4o69ycgyol4l6owa7laczvbilwuth.jpg',
+                'link': '/shops/starinnye-lakomstva/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '10',
+                'nameRotate': '0'
+            },
+            'shop-1-18.1': {
+                'name': 'Чай',
+                'image': '/upload/iblock/e93/ftj1jc1o6lubbysx2ydm569t0iz7kplv.jpg',
+                'link': '/shops/chayu-chay/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '10',
+                'nameRotate': '0'
+            },
+            'shop-2-78.2': {
+                'name': 'RIEKER',
+                'image': '/upload/iblock/017/jijbtwx5kfx1g7najnrj0l078yabfs90.jpg',
+                'link': '/shops/rieker/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '14',
+                'nameRotate': '0'
+            },
+            'shop-2-46.2': {
+                'name': 'Массаж',
+                'image': '',
+                'link': '/shops/massazhnoe-kreslo/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '8',
+                'nameRotate': '-45'
+            },
+            'shop-1-14': {
+                'name': 'Сбер Банк',
+                'image': '/upload/medialibrary/f11/2fxa8t27k6whue80x6r0ipjx2w0k1p6m.png',
+                'link': '/shops/sber-bank/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '8',
+                'nameRotate': '0'
+            },
+            'shop-1-2.2': {
+                'name': 'SOKOLOV',
+                'image': '/upload/iblock/091/o3qnfeztvzc4ol04c96vpoap54h9mywg.png',
+                'link': '/shops/magazin-2-2/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '12',
+                'nameRotate': '0'
+            },
+            'shop-2-100.1': {
+                'name': 'Игровая зона',
+                'image': '/upload/iblock/118/znk61m5hmso5t5w2hc3jceqtrdocp30i.png',
+                'link': '/shops/irovaya-zona/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '7',
+                'nameRotate': '0'
+            },
+            'shop-2-94.2': {
+                'name': 'Versado',
+                'image': '/upload/medialibrary/595/emgkgno4wsyigpwl936h3tkzc6531xvi.png',
+                'link': '/shops/botti_o/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '10',
+                'nameRotate': '0'
+            },
+            'shop-0-1': {
+                'name': 'Зарядные станции',
+                'image': '/upload/medialibrary/3ef/z3d2wtgwbzfexqkn6vfqg0p8e5e4m0og.jpg',
+                'link': '/shops/zaryadki-butteryfly-by/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '14',
+                'nameRotate': '-90'
+            },
+            'shop-1-25': {
+                'name': 'Zaverni.by',
+                'image': '/upload/iblock/56f/l0s9evn93mfggyiyrcx2zc8jw5bn49bt.png',
+                'link': '/shops/zaverni-by/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '7',
+                'nameRotate': '0'
+            },
+            'shop-2-96': {
+                'name': 'Burger King',
+                'image': '',
+                'link': '/shops/restoran-burger-king/',
+                'isAvailable': true,
+                'theme': 'green',
+                'nameFontSize': '16',
+                'nameRotate': '-70'
+            },
+            'shop-1-19.2': {
+                'name': 'Статусбанк',
+                'image': '',
+                'link': '/shops/statusbank/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '12',
+                'nameRotate': '0'
+            },
+            'shop-1-16.3': {
+                'name': 'Технобанк',
+                'image': '',
+                'link': '/shops/tekhnobank-obmennyy-punkt/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '10',
+                'nameRotate': '0'
+            },
+            'shop-1-1.L': {
+                'name': 'Линзы',
+                'image': '',
+                'link': '/shops/linzy-srochno/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '9',
+                'nameRotate': '0'
+            },
+            'shop-1-1.M': {
+                'name': 'Мороженое',
+                'image': '',
+                'link': '/shops/kobrinskoe-morozhenoe/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '8',
+                'nameRotate': '-90'
+            },
+            'shop-1-1.K': {
+                'name': 'Хлеб',
+                'image': '',
+                'link': '/shops/zhivoy-khleb/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '10',
+                'nameRotate': '0'
+            },
+            'shop-1-41.2': {
+                'name': 'Шоколад',
+                'image': '',
+                'link': '/shops/candyapples-by/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '8',
+                'nameRotate': '0'
+            },
+            'shop-1-16.1': {
+                'name': 'Salad Drive',
+                'image': '',
+                'link': '/shops/salad-drive/',
+                'isAvailable': false,
+                'theme': 'red',
+                'nameFontSize': '6',
+                'nameRotate': '0'
+            },
+            'shop-1-35.1': {
+                'name': 'Мясо',
+                'image': '',
+                'link': '/shops/myasnaya-lavka-8/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '11',
+                'nameRotate': '0'
+            },
+            'shop-1-7.1': {
+                'name': 'Рыба',
+                'image': '',
+                'link': '/shops/ryba-moya/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '11',
+                'nameRotate': '0'
+            },
+            'shop-1-16.4': {
+                'name': 'Салюты',
+                'image': '',
+                'link': '/shops/salutbambycha/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '8',
+                'nameRotate': '0'
+            },
+            'shop-1-35.2': {
+                'name': 'Белгосстрах',
+                'image': '',
+                'link': '/shops/belgosstrakh/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '6',
+                'nameRotate': '0'
+            },
+            'shop-1-6.3': {
+                'name': 'Save mobile',
+                'image': '',
+                'link': '/shops/save-mobile/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '6',
+                'nameRotate': '0'
+            },
+            'shop-1-6.2': {
+                'name': 'E-group',
+                'image': '',
+                'link': '/shops/remont-telefonov-e-group/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '8',
+                'nameRotate': '0'
+            },
+            'shop-1-27.2': {
+                'name': 'For mobile',
+                'image': '',
+                'link': '/shops/for-mobile/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '8',
+                'nameRotate': '0'
+            },
+            'shop-1-25.1': {
+                'name': 'Оптика',
+                'image': '',
+                'link': '/shops/wdl-optika-ostrovok/',
+                'isAvailable': false,
+                'theme': 'green',
+                'nameFontSize': '10',
+                'nameRotate': '0'
+            },
+            'shop-1-1.SH': {
+                'name': 'BOX',
+                'image': '',
+                'link': '/shops/kamery-khraneniya/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '12',
+                'nameRotate': '-90'
+            },
+            'shop-1-2.SH': {
+                'name': 'BOX',
+                'image': '',
+                'link': '/shops/kamery-khraneniya2/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '12',
+                'nameRotate': '-90'
+            },
+            'shop-1-3.SH': {
+                'name': 'BOX',
+                'image': '',
+                'link': '/shops/kamery-khraneniya3/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '12',
+                'nameRotate': '-90'
+            },
+            'shop-0-481.1': {
+                'name': 'GOКава',
+                'image': '',
+                'link': '/shops/avtomat-s-kofe-gokava/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '5',
+                'nameRotate': '0'
+            },
+            'shop-0-1.P': {
+                'name': 'Рыболовный магазин',
+                'image': '',
+                'link': '/shops/rybolovnyy-magazin/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '9',
+                'nameRotate': '-90'
+            },
+            'shop-0-2.P': {
+                'name': 'DPD',
+                'image': '',
+                'link': '/shops/pochtomaty-dpd/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '10',
+                'nameRotate': '-90'
+            },
+            'shop-0-3.P': {
+                'name': 'CityPost ',
+                'image': '',
+                'link': '/shops/pochtomaty-citypost-/',
+                'isAvailable': false,
+                'theme': 'yellow',
+                'nameFontSize': '6',
+                'nameRotate': '-90'
+            }
+        };
+
+
+
+    .map-section__holder
+      .map-section__header
+        span.map-section__heading !{mapType === 'shop' ? 'Магазин «Кокетка» на схеме 2-го этажа' : 'Карта ТЦ МОМО'}
+        img.map-section__logo(src=`${imagePath}/map-logo.svg` alt='')
+
+      .map-section__events
+        if mapType !== 'shop'
+          .map-section-events.map-section-events_type_floor(data-heading='Этажи')
+            span.map-section-events__button.js-map-link(data-index='0') Паркинг
+            span.map-section-events__button.js-map-link(data-index='1') 1   Этаж
+            span.map-section-events__button.js-map-link(data-index='2') 2   Этаж
+
+        .map-section-events.map-section-events_type_zoom
+          span.map-section-events__button.map-section-events__button_type_inc.is-type-zoom#mapZoomIn
+          span.map-section-events__button.map-section-events__button_type_dec.is-type-zoom#mapZoomOut
+
+      .map-section__container#mapSectionContainer
+        .map-section__box#mapBox
+          include ../blocks/map/_floor-0
+          include ../blocks/map/_floor-1
+          include ../blocks/map/_floor-2
+
+      if (mapType === 'shop')
+        a.map-section__link(href='#') Вернуться к списку магазинов

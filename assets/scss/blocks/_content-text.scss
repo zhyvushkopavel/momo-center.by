@@ -1,0 +1,27 @@
+@use 'scss/core/utils/media' as media;
+
+.events-text {
+    & a {
+        color: #A0202D;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    & .scrollable-table {
+
+        & td {
+            padding: 8px;
+        }
+
+        @include media.viewport($device: 'tablet-portrait') {
+            overflow: auto;
+
+            & table {
+                min-width: 730px;
+            }
+        }
+    }
+}

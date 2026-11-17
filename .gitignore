@@ -1,0 +1,16 @@
+# Default ignored files
+/shelf/
+/workspace.xml
+# Editor-based HTTP Client requests
+/httpRequests/
+
+# Игнорировать настройки JetBrains (WebStorm, PhpStorm и т.д.)
+.idea/
+
+# Игнорировать системные файлы macOS
+.DS_Store
+
+# Игнорировать зависимости Node.js (если есть фронтенд)
+node_modules/
+
+dist/

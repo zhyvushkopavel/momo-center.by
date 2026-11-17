@@ -1,0 +1,26 @@
+mixin mainSection(heading, isThemeGrey)
+  section.main-section.js-main-section(class=(isThemeGrey ? 'main-section_theme_grey' : 'main-section_theme_white'))
+    .main-section__holder
+      .main-section__inner
+        .main-section__header
+          h2.main-section__heading=heading
+          a.main-section__link(class=(isThemeGrey ? 'main-section__link_theme_white' : 'main-section__link_theme_grey') href="#") Все
+
+        .main-section__carousel
+          span.main-section__arrow.main-section__arrow_type_prev.js-main-section-prev
+          span.main-section__arrow.main-section__arrow_type_next.js-main-section-next
+          .js-main-section-carousel
+            each item, index in mainSliderShops
+              .main-section-slide
+                a.main-section-slide__link(class=(isThemeGrey ? 'main-section-slide__link_theme_white' : 'main-section-slide__link_theme_grey') href='#')
+                  .main-section-slide__picture
+                    img.tns-lazy-img(data-src=`${imagePath}/index/slide-picture-${index + 1}.png` alt='')
+                  .main-section-slide__info
+                    .main-section-slide__header
+                      span.main-section-slide__name=item.name
+                      p.main-section-slide__category=item.category
+                    .main-section-slide__footer
+                      span.main-section-slide__floor=item.floor
+
+                      if item.logoIndex
+                        img.main-section-slide__logo(src=`${imagePath}/index/slide-logo-${item.logoIndex}.png`)

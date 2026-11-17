@@ -1,0 +1,122 @@
+@use 'assets/scss/core/config' as config;
+@use 'assets/scss/core/utils/mixins' as mixin;
+@use 'assets/scss/core/utils/media' as media;
+
+.cookies-policy {
+    color: config.$colorBlack;
+    font: {
+        size: 18px;
+        weight: 300;
+    }
+    line-height: 26px;
+
+    @include media.viewport($device: 'tablet-portrait') {
+        font-size: 16px;
+        line-height: 24px;
+    }
+
+    @include media.viewport($device: 'mobile') {
+        font-size: 14px;
+        line-height: 20px;
+    }
+
+    &__holder {
+        margin-top: 50px;
+
+        &:first-of-type {
+            margin-top: 0;
+        }
+
+        & strong {
+            font-weight: bold;
+        }
+
+        & p,
+        & ul {
+            margin: 26px 0;
+
+            &:first-of-type {
+                margin-top: 0;
+            }
+
+            &:last-of-type {
+                margin-bottom: 0;
+            }
+        }
+
+        & ul {
+            @include mixin.reset-box($list: list);
+
+            & li {
+                &:before {
+                    border-radius: 50%;
+                    display: inline-flex;
+                    height: 6px;
+                    margin: 10px 8px 10px 6px;
+                    width: 6px;
+                    background-color: config.$colorOrange;
+                    vertical-align: top;
+                    content: '';
+                }
+            }
+        }
+
+        & a {
+            color: config.$colorContentLink;
+            text-decoration: underline;
+
+            &:hover {
+                text-decoration: none;
+            }
+        }
+
+        @include media.viewport($device: 'tablet-portrait') {
+            margin-top: 30px;
+
+            & p,
+            & ul {
+                margin: 24px 0;
+            }
+
+            & ul li:before {
+                margin: 9px 8px;
+            }
+        }
+
+        @include media.viewport($device: 'mobile') {
+            margin-top: 18px;
+
+            & p,
+            & ul {
+                margin: 12px 0;
+            }
+
+            & ul li:before {
+                margin: 7px 8px;
+            }
+        }
+    }
+
+    &__title {
+        display: block;
+        margin: 0 0 20px;
+        color: config.$colorText;
+        font: {
+            size: 24px;
+            weight: 600;
+        };
+        line-height: 30px;
+
+        @include media.viewport($device: 'tablet-portrait') {
+            margin-bottom: 12px;
+            font-size: 22px;
+            line-height: 26px;
+        }
+
+        @include media.viewport($device: 'mobile') {
+            margin-bottom: 8px;
+            font-size: 18px;
+            line-height: 22px;
+        }
+    }
+}

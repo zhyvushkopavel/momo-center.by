@@ -1,0 +1,36 @@
+#cookiesDialog.cookies-dialog.js-cookies-dialog-close
+  .cookies-dialog__holder
+    .cookies-dialog__inner
+      form#cookiesDialogForm.cookies-dialog__form(method='' name='' action='')
+        span.cookies-dialog__close.js-cookies-dialog-close
+        span.cookies-dialog__title Ваши параметры конфиденциальности
+        p.cookies-dialog__annotation Чтобы понять, как вы используете наши услуги, а также в целях повышения удобства использования и отображения актуальных рекламных объявлений мы применяем на своих сайтах различные инструменты, такие как файлы cookie. Здесь можно отказаться от такого отслеживания.
+        -
+          settings = [
+            {
+              title: 'Маркетинг',
+              annotation: 'Статистические куки позволяют определять предпочтения пользователей сайта. Компании, которым мы поручаем обработку статистических куки: Яндекс Метрика – сервис веб-аналитики, предоставляемый ООО «Яндекс». Адрес: г. Москва, ул. Льва Толстого, д. 16, 119021. Политика конфиденциальности Яндекс. Google Analytics – сервис веб-аналитики, предоставляемый компанией Google, Inc. Адрес: Google, Google Data Protection Office, 1600 Amphitheatre Pkwy, Mountain View, CA 94043, USA. Политика конфиденциальности Google.',
+              id: 'cookiesMarketing'
+            },
+            {
+              title: 'Поддержка',
+              annotation: 'Обеспечение интерактивных услуг (на пример поддержка в чате)',
+              id: 'cookiesSupport'
+            },
+            {
+              title: 'Технические',
+              annotation: 'Технические настройки (технические куки) хранят технические данные вашего выбора (например, языкового). Техническая аналитика используется для обеспечения корректной работы. Не используется для сбора статистических данных.',
+              id: 'cookiesSupport',
+              isOptional: true
+            }
+          ]
+        .cookies-dialog__list
+          each item, index in settings
+            .cookies-setting(data-heading=item.title)
+              span.cookies-setting__annotation=item.annotation
+
+              if !item.isOptional
+                .cookies-toggle
+                  input.cookies-toggle__field(type='checkbox' name=name id=item.id checked=index === 0)
+                  label.cookies-toggle__label(for=item.id)
+        button#cookiesDialogButton.cookies-button.cookies-button_theme_color.cookies-dialog__button(type='submit') Сохранить

@@ -1,0 +1,56 @@
+@use 'assets/scss/core/config' as config;
+@use 'assets/scss/core/utils/media' as media;
+
+.cookies-toggle {
+    position: absolute;
+    top: 0;
+    right: 40px;
+
+    @include media.viewport($device: 'tablet-portrait') {
+        right: 0;
+    }
+
+    @include media.viewport($device: 'mobile') {
+        top: 36px;
+    }
+
+    &__field {
+        position: absolute;
+        top: 0;
+        left: 0;
+        opacity: 0;
+        overflow: hidden;
+    }
+
+    &__label {
+        transition: border-color .2s;
+        position: relative;
+        border-radius: 12px;
+        border: 1px solid #c4c4c4;
+        display: block;
+        height: 24px;
+        width: 42px;
+        cursor: pointer;
+
+        &:before {
+            transition: background-color .2s, left .3s;
+            position: absolute;
+            top: 1px;
+            left: 1px;
+            border-radius: 50%;
+            height: 20px;
+            width: 20px;
+            background-color: #c4c4c4;
+            content: '';
+        }
+
+        .cookies-toggle__field:checked ~ & {
+            border-color: #C5251D;
+
+            &:before {
+                left: 19px;
+                background-color: #C5251D;
+            }
+        }
+    }
+}

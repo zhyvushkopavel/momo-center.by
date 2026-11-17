@@ -1,0 +1,139 @@
+@use 'scss/models/layout' as layout;
+@use 'scss/core/config' as config;
+@use 'scss/core/utils/media' as media;
+
+.map-section {
+    padding-bottom: 75px;
+    background: {
+        image: url("#{config.$images}/map-pattern.jpg");
+        size: cover;
+        position: 50%;
+    };
+
+    @include media.viewport($device: 'tablet-portrait') {
+        padding-bottom: 60px;
+    }
+
+    @include media.viewport($device: 'mobile') {
+        padding-bottom: 30px;
+    }
+
+    &__holder {
+        @include layout.holder();
+        position: relative;
+
+        @include media.viewport($device: 'mobile') {
+            padding: 0;
+        }
+    }
+
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 60px 0;
+
+        @include media.viewport($device: 'tablet-portrait') {
+            padding: 40px 0;
+        }
+
+        @include media.viewport($device: 'mobile') {
+            padding: 30px 18px 16px;
+            justify-content: center;
+        }
+    }
+
+    &__logo {
+        position: absolute;
+        top: 16px;
+        right: 18px;
+
+        @include media.viewport($device: 'tablet-portrait') {
+            position: static;
+            width: 138px;
+        }
+
+        @include media.viewport($device: 'mobile') {
+            display: none;
+        }
+    }
+
+    &__heading {
+        display: block;
+        color: white;
+        font: {
+            size: 30px;
+            weight: bold;
+        }
+        line-height: 30px;
+
+        @include media.viewport($device: 'tablet-portrait') {
+            font-size: 25px;
+        }
+
+        @include media.viewport($device: 'mobile') {
+            font-size: 18px;
+            line-height: 24px;
+            text-align: center;
+        }
+    }
+
+    &__events {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        max-width: 790px;
+        margin-bottom: 30px;
+
+        @include media.viewport($device: 'mobile') {
+            padding: 0 18px;
+        }
+    }
+
+    &__container {
+        position: relative;
+        display: flex;
+        justify-content: flex-start;
+        overflow: hidden;
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-drag: none;
+
+        &:active {
+            cursor: grabbing;
+        }
+    }
+
+    &__box {
+        position: absolute;
+        top: 0;
+        left: 0;
+        transform-origin: 0 0;
+        width: 1190px;
+        height: 775px;
+    }
+
+    &__link {
+        transition: 0.3s;
+        border-radius: 25px;
+        border: 2px solid #e7463d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 46px;
+        margin-top: 60px;
+        width: 260px;
+        background: white;
+        color: #e7463d;
+        font: {
+            size: 13px;
+            weight: bold;
+        }
+        line-height: 18px;
+
+        @include media.viewport($device: 'tablet-portrait') {
+            margin: 40px auto 0;
+        }
+    }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "markup",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "webpack -w",
+    "start-markup": "npm-run-all -p start serve",
+    "start-markup-html": "npm-run-all -p start watch-html",
+    "watch-markup-html": "npm-run-all -p start watch-html serve-html",
+    "clean": "webpack --mode=production",
+    "build": "cross-env NODE_ENV=production webpack",
+    "build-html": "pug markup_src/pages -Po ./dist",
+    "watch-html": "pug markup_src/pages -Po ./dist -w",
+    "serve": "live-server --open=markup/",
+    "serve-html": "live-server --open=dist/",
+    "build-prod-all": "npm-run-all clean build build-html"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.0",
+    "@babel/preset-env": "^7.29.0",
+    "autoprefixer": "^10.4.24",
+    "babel-loader": "^10.0.0",
+    "cross-env": "^7.0.3",
+    "css-loader": "^7.1.4",
+    "css-minimizer-webpack-plugin": "^7.0.4",
+    "html-loader": "^5.1.0",
+    "html-webpack-plugin": "^5.6.6",
+    "mini-css-extract-plugin": "^2.10.0",
+    "npm-run-all": "^4.1.5",
+    "postcss": "^8.5.6",
+    "postcss-loader": "^8.2.1",
+    "pug-cli": "^1.0.0-alpha6",
+    "pug-html-loader": "^1.1.7",
+    "sass": "^1.83.0",
+    "sass-loader": "^16.0.7",
+    "webpack": "^5.105.2",
+    "webpack-cli": "^6.0.1"
+  },
+  "dependencies": {
+    "core-js": "^3.48.0",
+    "lazyload": "^2.0.0-rc.2",
+    "lodash": "^4.17.23",
+    "tiny-slider": "^2.9.4"
+  }
+}

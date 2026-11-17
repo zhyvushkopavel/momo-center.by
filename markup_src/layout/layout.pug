@@ -1,0 +1,26 @@
+include ../variables/_common
+
+block variables
+
+doctype
+html.no-js(lang='ru')
+  head
+    include _head
+
+    block styles
+      link(rel='stylesheet', href='../dist/styles.css')
+      link(rel='stylesheet', href='https://dev.momo-center.by/local/templates/momo/css/style.css?174073435294041')
+
+  body
+    .layout
+      block layout
+
+      include _footer
+
+    include ../blocks/cookies/_cookies
+    include ../blocks/cookies/_cookies-dialog
+
+    block scripts
+      script(src='../assets/js/vendor/jquery-3.3.1.min.js')
+      script(src='../assets/js/temp.js')
+      script(src='../dist/bundle.js')

@@ -1,0 +1,25 @@
+@use 'scss/core/utils/media' as media;
+
+.shop-card-phone {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px 16px;
+    font-size: 14px;
+    line-height: 18px;
+
+    @include media.viewport($device: 'small-tablet') {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include media.viewport($device: 'mobile') {
+        font-size: 13px;
+    }
+
+    & strong {
+        font-weight: bold;
+    }
+
+    &__item {
+        color: var(--colorDefault);
+    }
+}

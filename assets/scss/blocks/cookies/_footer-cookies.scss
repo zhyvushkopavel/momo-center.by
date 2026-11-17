@@ -1,0 +1,45 @@
+@use 'assets/scss/core/config' as config;
+@use 'assets/scss/core/utils/media' as media;
+
+.footer-cookies {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-top: 24px;
+
+    &_view_mobile {
+        display: none;
+    }
+
+    @include media.viewport($device: 'mobile') {
+        &_view_mobile {
+            display: flex;
+            justify-content: center;
+        }
+
+        &_view_desktop {
+            display: none;
+        }
+    }
+
+    &__button {
+        width: 200px;
+    }
+
+    &__link {
+        font-style: normal;
+        font-weight: 700;
+        font-size: 14px;
+        line-height: 20px;
+        text-transform: uppercase;
+        color: #111;
+
+        &:hover {
+            color: #dc281f;
+        }
+
+        @media (max-width: 1250px) {
+            display: none;
+        }
+    }
+}

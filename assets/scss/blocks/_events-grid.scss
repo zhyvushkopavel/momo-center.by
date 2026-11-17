@@ -1,0 +1,126 @@
+@use 'assets/scss/core/utils/media' as media;
+
+.events-grid {
+
+    &__list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 36px 28px;
+
+        &_mode_preview {
+            gap: 24px 12px;
+        }
+
+        @include media.viewport($device: 'tablet-portrait') {
+            gap: 20px 10px;
+
+            &_mode_preview {
+                gap: 20px 8px;
+            }
+        }
+
+        @include media.viewport($device: 'mobile') {
+            gap: 16px 10px;
+
+            &_mode_preview {
+                gap: 16px 8px;
+            }
+        }
+    }
+
+    &__pagination {
+        margin-top: 50px;
+
+        @include media.viewport($device: 'mobile') {
+            margin-top: 30px;
+        }
+    }
+}
+
+.events-grid-item {
+    width: calc((100% - 56px) / 3);
+
+    &_mode_preview {
+        width: calc((100% - 36px) / 4);
+    }
+
+    @include media.viewport($device: 'tablet-portrait') {
+        width: calc((100% - 20px) / 3);
+
+        &_mode_preview {
+            width: calc(50% - 4px);
+        }
+    }
+
+    @include media.viewport($device: 'mobile') {
+        width: calc(50% - 5px);
+    }
+
+    &__preview,
+    &__picture {
+        border-radius: 10px;
+        overflow: hidden;
+
+        & img {
+            display: block;
+            width: 100%;
+        }
+    }
+
+    &__picture {
+
+    }
+
+    &__preview {
+
+    }
+
+    &__date {
+        display: block;
+        margin: 10px 0 6px;
+        font-weight: 700;
+        font-size: 12px;
+        line-height: 17px;
+        color: var(--colorYellow);
+
+        @include media.viewport($device: 'mobile') {
+            margin: 6px 0 4px;
+        }
+    }
+
+    &__name {
+        display: block;
+        color: #333;
+        font: {
+            size: 16px;
+            weight: bold;
+        };
+        line-height: 18px;
+
+        @include media.viewport($device: 'mobile') {
+            font-size: 14px;
+        }
+    }
+
+    &__annotation {
+        margin-top: 6px;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 20px;
+        color: #333;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        -moz-box-orient: vertical;
+        overflow: hidden;
+        max-height: 60px;
+
+        .events-grid-item:hover & {
+            text-decoration: underline;
+        }
+
+        @include media.viewport($device: 'mobile') {
+            margin-top: 4px;
+        }
+    }
+}

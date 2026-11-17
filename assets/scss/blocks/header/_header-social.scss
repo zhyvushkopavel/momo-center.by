@@ -1,0 +1,41 @@
+@use 'assets/scss/core/utils/media' as media;
+
+.header-social {
+    display: flex;
+    gap: 20px;
+
+    @media (max-width: 767px) {
+        .header-top & {
+            display: none;
+        }
+    }
+
+    &__link {
+
+        & svg {
+            display: block;
+        }
+
+        & rect,
+        & path {
+            transition: all .3s;
+        }
+
+        &_type_instagram:hover {
+            & rect {
+                fill: var(--colorRedDark);
+                stroke: var(--colorRedDark);
+            }
+
+            & path {
+                fill: white;
+            }
+        }
+
+        &_type_tik-tok:hover {
+            & path {
+                fill: var(--colorRedDark);
+            }
+        }
+    }
+}

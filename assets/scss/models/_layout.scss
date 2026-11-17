@@ -1,0 +1,11 @@
+@use 'assets/scss/core/utils/media' as media;
+
+@mixin holder() {
+    margin: auto;
+    max-width: 1352px;
+    padding: 0 18px;
+
+    @include media.viewport($device: 'desktop') {
+        max-width: 1200px;
+    }
+}

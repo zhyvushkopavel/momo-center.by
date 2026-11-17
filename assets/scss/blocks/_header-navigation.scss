@@ -1,0 +1,41 @@
+@use 'assets/scss/core/config' as config;
+@use 'assets/scss/core/utils/media' as media;
+
+.header-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 70px;
+    gap: 36px;
+    background: url("#{config.$images}/header-navigation-pattern.png") 50% no-repeat;
+
+    @include media.viewport($device: 'tablet-portrait') {
+        gap: 12px;
+        padding: 0 16px;
+    }
+
+    &__link {
+        transition: color .3s, background-color .3s;
+        border-radius: 8px;
+        padding: 7px 16px;
+        background-color: transparent;
+        color: white;
+        font: {
+            size: 16px;
+            weight: bold;
+        };
+        line-height: 18px;
+        text-transform: uppercase;
+
+        &_state_current,
+        &:hover {
+            background-color: white;
+            color: #C32824;
+        }
+
+        @include media.viewport($device: 'tablet-portrait') {
+            padding: 7px 12px;
+            font-size: 14px;
+        }
+    }
+}

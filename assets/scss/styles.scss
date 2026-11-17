@@ -1,0 +1,33 @@
+@charset "utf-8";
+
+// Fonts
+@forward "core/fonts";
+
+// Core
+@forward "core/__core";
+
+// Helpers
+@forward "helpers/__helpers";
+
+// Components
+@forward "components/__components";
+
+// Blocks
+@forward "blocks/__blocks";
+
+// Vendors
+@forward "vendors/__vendors";
+
+:root {
+    --colorDefault: #222;
+    --colorExtra: #333;
+    --colorDark: #111;
+    --colorRed: #DC281F;
+    --colorRedButton: #E7453D;
+    --colorRedDark: #C5251D;
+    --colorBrown: #5C403E;
+    --colorGrey: #555;
+    --bgGrey: #F3F3F3;
+    --colorYellow: #CBA41C;
+    --fontFamilyDaysOne: 'Days One', sans-serif;
+}

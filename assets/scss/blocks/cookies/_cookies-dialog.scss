@@ -1,0 +1,148 @@
+@use 'assets/scss/core/config' as config;
+@use 'assets/scss/core/utils/media' as media;
+
+.cookies-dialog {
+    transition: opacity .3s;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 505;
+    display: none;
+    height: 100%;
+    opacity: 0;
+    width: 100%;
+    background-color: rgba(black, .7);
+    color: #393939;
+    font-size: 18px;
+    line-height: 25px;
+
+    &.is-state-open {
+        display: block;
+    }
+
+    &.is-state-visible {
+        opacity: 1;
+    }
+
+    @include media.viewport($device: 'mobile') {
+        font-size: 14px;
+        line-height: 18px;
+    }
+
+    &__holder {
+        position: relative;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        overflow: auto;
+        width: 100%;
+
+        @include media.viewport($device: 'tablet-portrait') {
+            align-items: flex-start;
+            background-color: white;
+        }
+    }
+
+    &__inner {
+        border: {
+            color: rgba(config.$colorBlack, 0);
+            style: solid;
+            width: 64px 0;
+        };
+        margin: auto;
+        max-width: 1150px;
+        width: 100%;
+
+        @include media.viewport($device: 'tablet') {
+            border-width: 30px;
+        }
+
+        @include media.viewport($device: 'tablet-portrait') {
+            border-width: 0;
+            height: 100%;
+        }
+    }
+
+    &__form {
+        position: relative;
+        padding: 100px 70px 80px;
+        width: 100%;
+        background-color: white;
+
+        @include media.viewport($device: 'tablet') {
+            padding: 40px;
+        }
+
+        @include media.viewport($device: 'tablet-portrait') {
+            min-height: 100%;
+            padding: 120px 30px 30px;
+        }
+
+        @include media.viewport($device: 'mobile') {
+            padding: 80px 10px 40px;
+        }
+    }
+
+    &__close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        height: 16px;
+        width: 16px;
+        background: {
+            image: url("#{config.$icons}/dialog-close-icon.svg");
+            size: cover;
+            repeat: no-repeat;
+        }
+        cursor: pointer;
+    }
+
+    &__title {
+        display: block;
+        margin-bottom: 32px;
+        font: {
+            size: 32px;
+            weight: 500;
+        };
+        line-height: 40px;
+
+        @include media.viewport($device: 'mobile') {
+            margin-bottom: 20px;
+            font-size: 25px;
+            line-height: 32px;
+        }
+    }
+
+    &__annotation {
+        margin-bottom: 32px;
+        padding-bottom: 0;
+
+        @include media.viewport($device: 'tablet-portrait') {
+            margin-bottom: 20px;
+        }
+    }
+
+    &__button {
+        margin: {
+            top: 60px;
+            left: 130px;
+        }
+        padding: 0 30px;
+
+        @include media.viewport($device: 'mobile') {
+            margin: {
+                top: 30px;
+                left: 0;
+            };
+            width: 100%;
+        }
+    }
+
+    & *,
+    & *:before,
+    & *:after {
+        box-sizing: border-box;
+    }
+}

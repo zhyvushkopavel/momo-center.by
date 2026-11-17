@@ -1,0 +1,113 @@
+@use 'scss/core/config' as config;
+@use 'scss/core/utils/media' as media;
+
+.map-section-events {
+    display: flex;
+    counter-reset: floor-counter;
+
+    &_type_floor {
+        gap: 28px;
+    }
+
+    &_type_zoom {
+        gap: 10px;
+    }
+
+    @include media.viewport($device: 'mobile') {
+        flex-wrap: wrap;
+
+        &_type_floor,
+        &_type_zoom {
+            gap: 6px 10px;
+        }
+
+        &_type_zoom {
+            width: 90px;
+        }
+
+        &:before {
+            color: white;
+            width: 100%;
+            font: {
+                size: 14px;
+                weight: bold;
+            };
+            line-height: 24px;
+            content: attr(data-heading);
+        }
+    }
+
+    &__button {
+        transition: all .3s;
+        border-radius: 8px;
+        border: 2px solid white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 46px;
+        min-width: 64px;
+        padding: 0 20px;
+        background-color: transparent;
+        color: white;
+        font-size: 20px;
+        line-height: 24px;
+        cursor: pointer;
+
+        &_type_inc,
+        &_type_dec {
+            background: {
+                position: center;
+                repeat: no-repeat;
+            };
+        }
+
+        &_type_inc {
+            background-image: url("#{config.$icons}/map-plus-icon.svg");
+            //&:before {
+            //    pointer-events: none;
+            //    content: '+';
+            //}
+        }
+
+        &_type_dec {
+            background-image: url("#{config.$icons}/map-minus-icon.svg");
+            //&:before {
+            //    pointer-events: none;
+            //    content: '-';
+            //}
+        }
+
+        &.is-type-zoom {
+            font-size: 40px;
+        }
+
+        &.is-type-zoom,
+        &.is-state-active,
+        &:hover {
+            background-color: white;
+            color: var(--colorRed);
+        }
+
+        @include media.viewport($device: 'mobile') {
+            height: 32px;
+            min-width: 0;
+            padding: 0;
+            width: 40px;
+
+            &[data-index] {
+                font-size: 0;
+
+                &:before {
+                    font-size: 14px;
+                    counter-increment: floor-counter; /* Увеличиваем счетчик на 1 для каждого элемента */
+                    content: counter(floor-counter);
+                    //content: attr(data-index);
+                }
+            }
+
+            &.is-type-zoom {
+                font-size: 24px;
+            }
+        }
+    }
+}

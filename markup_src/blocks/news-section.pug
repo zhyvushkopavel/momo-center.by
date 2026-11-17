@@ -1,0 +1,19 @@
+section.main-section.main-section_theme_grey
+  .main-section__holder
+    .main-section__header
+      h3.main-section__heading.main-section__heading_type_small Наши новости
+
+    .main-section__carousel
+      span#newsSectionCarouselPrev.main-section__arrow.main-section__arrow_type_prev
+      span#newsSectionCarouselNext.main-section__arrow.main-section__arrow_type_next
+
+      #newsSectionCarousel
+        each item, index in newsList
+          .news-slide
+            a.news-slide__link(href='#')
+              .news-slide__picture
+                img.tns-lazy-img(data-src=`${imagePath}/index/news-slide-picture-${index + 1}.png` alt='')
+              .news-slide__info
+                span.news-slide__date=item.date
+                span.news-slide__name=item.name
+                p.news-slide__annotation=item.annotation
