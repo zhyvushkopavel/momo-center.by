@@ -3,7 +3,6 @@
 
 .map-section-events {
     display: flex;
-    counter-reset: floor-counter;
 
     &_type_floor {
         gap: 28px;
@@ -63,18 +62,10 @@
 
         &_type_inc {
             background-image: url("#{config.$icons}/map-plus-icon.svg");
-            //&:before {
-            //    pointer-events: none;
-            //    content: '+';
-            //}
         }
 
         &_type_dec {
             background-image: url("#{config.$icons}/map-minus-icon.svg");
-            //&:before {
-            //    pointer-events: none;
-            //    content: '-';
-            //}
         }
 
         &.is-type-zoom {
@@ -99,9 +90,7 @@
 
                 &:before {
                     font-size: 14px;
-                    counter-increment: floor-counter; /* Увеличиваем счетчик на 1 для каждого элемента */
-                    content: counter(floor-counter);
-                    //content: attr(data-index);
+                    content: attr(data-floor-index);
                 }
             }
 

@@ -1567,9 +1567,9 @@ mixin mapSection(type, floor, index)
       .map-section__events
         if mapType !== 'shop'
           .map-section-events.map-section-events_type_floor(data-heading='Этажи')
-            span.map-section-events__button.js-map-link(data-index='0') Паркинг
-            span.map-section-events__button.js-map-link(data-index='1') 1   Этаж
-            span.map-section-events__button.js-map-link(data-index='2') 2   Этаж
+            span.map-section-events__button.js-map-link(data-index='0' data-floor-index='-1') Паркинг
+            span.map-section-events__button.js-map-link(data-index='1' data-floor-index='1') 1   Этаж
+            span.map-section-events__button.js-map-link(data-index='2' data-floor-index='2') 2   Этаж
 
         .map-section-events.map-section-events_type_zoom
           span.map-section-events__button.map-section-events__button_type_inc.is-type-zoom#mapZoomIn

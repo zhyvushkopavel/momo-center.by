@@ -1,6 +1,10 @@
 @use 'scss/core/utils/media' as media;
 
 .events-text {
+    & u {
+        text-decoration: underline;
+    }
+
     & a {
         color: #A0202D;
         text-decoration: none;
